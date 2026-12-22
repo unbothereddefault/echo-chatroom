@@ -272,3 +272,12 @@ button {
     letter-spacing: 2px;
     margin-top: 40px;
 }
+/* Dashboard layout adjustment */
+
+.home-page {
+    display: block;
+    text-align: left;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+}
