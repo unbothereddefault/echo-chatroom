@@ -1,52 +1,144 @@
-/* ECHO - Main Styles */
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
 
 body {
-    background: #101014;
-    color: white;
-
-    font-family: Arial, sans-serif;
-
-    min-height: 100vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
+background: #090910;
+color: white;
+font-family: Arial, sans-serif;
+min-height: 100vh;
+overflow: hidden;
 }
 
-#app {
-    padding: 25px;
+.background-glow {
+position: fixed;
+width: 280px;
+height: 280px;
+background: #7138b8;
+filter: blur(150px);
+opacity: 0.3;
+top: 25%;
+left: 50%;
+transform: translateX(-50%);
+pointer-events: none;
 }
 
-h1 {
-    font-size: 55px;
-    letter-spacing: 12px;
-
-    margin-bottom: 15px;
+.welcome {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 25px;
+position: relative;
 }
 
-p {
-    color: #999;
-    font-size: 15px;
-
-    line-height: 1.6;
+.logo {
+margin-bottom: 90px;
 }
 
-#status {
+.logo h1 {
+font-size: 37px;
+letter-spacing: 9px;
+margin-top: 18px;
+}
+
+.logo h1 span {
+color: #a66bff;
+}
+
+.echo-orb {
+width: 65px;
+height: 65px;
+margin: auto;
+border-radius: 50%;
+background: radial-gradient(
+circle,
+#d8b5ff,
+#873bdb 45%,
+#24103d 75%
+);
+box-shadow: 0 0 45px #873bdb;
+animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+0%, 100% {
+transform: scale(1);
+box-shadow: 0 0 35px #873bdb;
+}
+
+50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 65px #a66bff;
+}
+
+}
+
+.eyebrow {
+color: #a66bff;
+font-size: 10px;
+letter-spacing: 4px;
+margin-bottom: 25px;
+}
+
+.welcome-text h2 {
+font-size: 32px;
+line-height: 1.4;
+font-weight: 600;
+}
+
+.welcome-text h2 span {
+color: #a66bff;
+}
+
+.description {
+color: #96939e;
+margin-top: 20px;
+line-height: 1.7;
+font-size: 14px;
+}
+
+button {
+margin-top: 55px;
+width: 220px;
+padding: 17px;
+border: none;
+border-radius: 10px;
+background: #873bdb;
+color: white;
+font-size: 15px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+}
+
+button:active {
+transform: scale(0.96);
+}
+
+button span {
+margin-left: 15px;
+}
+
+.footer-text {
+position: absolute;
+bottom: 25px;
+color: #55515e;
+font-size: 9px;
+letter-spacing: 3px;
+}
+
+@media (max-height: 650px) {
+.logo {
+margin-bottom: 40px;
+}
+
+button {
     margin-top: 30px;
+}
 
-    padding: 15px;
-
-    border: 1px solid #333;
-    border-radius: 10px;
-
-    color: #aaa;
-    font-size: 12px;
 }
