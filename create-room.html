@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090910">
+
+    <title>ECHO - Create Room</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+    <main class="dashboard">
+
+        <header class="topbar">
+
+            <h1>ECHO<span>.</span></h1>
+
+            <button onclick="history.back()"
+            style="width:auto;margin:0;padding:10px 15px;">
+                ← Back
+            </button>
+
+        </header>
+
+        <section class="greeting">
+
+            <p class="eyebrow">START SOMETHING NEW</p>
+
+            <h2>
+                Create your<br>
+                <span>own room.</span>
+            </h2>
+
+            <p class="description">
+                Give strangers a place to connect.
+            </p>
+
+        </section>
+
+        <form id="roomForm">
+
+            <label for="roomName">Room name</label>
+
+            <input
+                type="text"
+                id="roomName"
+                placeholder="Give your room a name"
+                maxlength="40"
+                required
+            >
+
+            <label for="roomDescription">
+                Description
+            </label>
+
+            <textarea
+                id="roomDescription"
+                placeholder="What's this conversation about?"
+                maxlength="150"
+                required
+            ></textarea>
+
+            <label>Room visibility</label>
+
+            <select id="roomVisibility">
+
+                <option value="public">Public room</option>
+
+                <option value="private">Private room</option>
+
+            </select>
+
+            <label>Room duration</label>
+
+            <select id="roomDuration">
+
+                <option value="5">5 minutes</option>
+
+                <option value="15">15 minutes</option>
+
+                <option value="30">30 minutes</option>
+
+                <option value="60">1 hour</option>
+
+                <option value="180">3 hours</option>
+
+            </select>
+
+            <label>Maximum participants</label>
+
+            <select id="roomCapacity">
+
+                <option value="5">5 people</option>
+
+                <option value="10">10 people</option>
+
+                <option value="20">20 people</option>
+
+                <option value="50">50 people</option>
+
+            </select>
+
+            <button type="submit" id="createButton">
+                Create Room →
+            </button>
+
+        </form>
+
+        <footer>
+            YOUR ROOM. YOUR RULES.
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
