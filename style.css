@@ -142,3 +142,133 @@ button {
 }
 
 }
+/* ECHO HOME DASHBOARD */
+
+.dashboard {
+    max-width: 500px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 30px 22px 25px;
+    position: relative;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+.topbar h1 span {
+    color: #a66bff;
+}
+
+.anonymous-badge {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #a66bff;
+    border: 1px solid #58347c;
+    padding: 9px;
+    border-radius: 20px;
+}
+
+.greeting {
+    margin-top: 65px;
+}
+
+.greeting h2 {
+    font-size: 34px;
+    line-height: 1.35;
+    margin-top: 15px;
+}
+
+.greeting h2 span {
+    color: #a66bff;
+}
+
+.main-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.action-card {
+    text-align: left;
+    padding: 20px 14px;
+    min-height: 150px;
+    border: 1px solid #292333;
+    border-radius: 14px;
+    background: #17141f;
+    color: white;
+    margin: 0;
+    width: 100%;
+}
+
+.action-card .icon {
+    display: block;
+    font-size: 28px;
+    color: #b47aff;
+    margin-bottom: 18px;
+}
+
+.action-title {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.action-description {
+    display: block;
+    color: #999;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.special-actions {
+    margin-top: 45px;
+}
+
+.special-actions h3 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a66bff;
+    margin-bottom: 18px;
+}
+
+.special-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #17141f;
+    border: 1px solid #292333;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.special-card h4 {
+    font-size: 15px;
+}
+
+.special-card p {
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.special-card span {
+    color: #a66bff;
+    font-size: 23px;
+}
+
+.dashboard footer {
+    text-align: center;
+    color: #55515e;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 40px;
+}
