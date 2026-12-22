@@ -1,8 +1,5 @@
-// ECHO Application
+const enterButton = document.getElementById("enterButton");
 
-console.log("ECHO initialized successfully!");
-
-const appStatus = document.getElementById("status");
-
-appStatus.textContent =
-    "ECHO is ready for development.";
+enterButton.addEventListener("click", () => {
+    alert("Welcome to ECHO. Your journey begins soon.");
+});
