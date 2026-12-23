@@ -281,3 +281,68 @@ button {
     overflow-y: auto;
     min-height: 100vh;
 }
+/* ROOM CREATION PAGE */
+
+#roomForm {
+margin-top: 35px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+#roomForm label {
+color: #c9b6df;
+font-size: 12px;
+margin-top: 12px;
+letter-spacing: 0.5px;
+}
+
+#roomForm input,
+#roomForm textarea,
+#roomForm select {
+width: 100%;
+padding: 15px;
+background: #17141f;
+border: 1px solid #352744;
+border-radius: 10px;
+color: white;
+font-size: 14px;
+outline: none;
+}
+
+#roomForm input:focus,
+#roomForm textarea:focus,
+#roomForm select:focus {
+border-color: #a66bff;
+}
+
+#roomForm textarea {
+min-height: 100px;
+resize: vertical;
+font-family: Arial, sans-serif;
+}
+
+#roomForm select {
+appearance: auto;
+}
+
+#roomForm input::placeholder,
+#roomForm textarea::placeholder {
+color: #77717f;
+}
+
+#roomForm #createButton {
+width: 100%;
+margin-top: 30px;
+padding: 17px;
+background: #873bdb;
+border: none;
+border-radius: 10px;
+color: white;
+font-size: 15px;
+font-weight: bold;
+}
+
+#roomForm #createButton:active {
+transform: scale(0.97);
+}
