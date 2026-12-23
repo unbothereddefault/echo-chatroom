@@ -280,20 +280,49 @@ function generateAnonymousIdentity() {
     return randomType + randomNumber;
 }
 
-function getAnonymousIdentity() {
-    let identity = sessionStorage.getItem("echoIdentity");
+const identityMode = document.getElementById("identityMode");
+const identityLabel = document.getElementById("identityLabel");
 
-    if (!identity) {
-        identity = generateAnonymousIdentity();
-        sessionStorage.setItem("echoIdentity", identity);
+const roomId = new URLSearchParams(window.location.search)
+    .get("room") || "demo-room";
+
+let anonymousIdentity;
+
+function updateAnonymousIdentity(mode) {
+    if (mode === "consistent") {
+        anonymousIdentity = localStorage.getItem("echoIdentity");
+
+        if (!anonymousIdentity) {
+            anonymousIdentity = generateAnonymousIdentity();
+            localStorage.setItem("echoIdentity", anonymousIdentity);
+        }
+    } else {
+        const storageKey = "echoIdentity_" + roomId;
+
+        anonymousIdentity = sessionStorage.getItem(storageKey);
+
+        if (!anonymousIdentity) {
+            anonymousIdentity = generateAnonymousIdentity();
+            sessionStorage.setItem(storageKey, anonymousIdentity);
+        }
     }
 
-    return identity;
+    if (identityLabel) {
+        identityLabel.textContent = "You are " + anonymousIdentity;
+    }
+
+    console.log("Your ECHO identity:", anonymousIdentity);
 }
 
-const anonymousIdentity = getAnonymousIdentity();
+if (identityMode) {
+    identityMode.addEventListener("change", function() {
+        updateAnonymousIdentity(identityMode.value);
+    });
 
-console.log("Your ECHO identity:", anonymousIdentity);
+    updateAnonymousIdentity(identityMode.value);
+} else {
+    updateAnonymousIdentity("fresh");
+}
 // DISPLAY ECHO IDENTITY
 
 const identityLabel = document.getElementById("identityLabel");
