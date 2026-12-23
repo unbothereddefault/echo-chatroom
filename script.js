@@ -259,3 +259,38 @@ if (stickerButton && stickerPicker && chatMessages) {
         stickerPicker.style.display = "none";
     });
 }
+// ECHO ANONYMOUS IDENTITY
+
+function generateAnonymousIdentity() {
+    const identityTypes = [
+        "Ghost",
+        "Phantom",
+        "Echo",
+        "Shadow",
+        "Wanderer",
+        "Stranger",
+        "Specter"
+    ];
+
+    const randomType =
+        identityTypes[Math.floor(Math.random() * identityTypes.length)];
+
+    const randomNumber = Math.floor(1000 + Math.random() * 9000);
+
+    return randomType + randomNumber;
+}
+
+function getAnonymousIdentity() {
+    let identity = sessionStorage.getItem("echoIdentity");
+
+    if (!identity) {
+        identity = generateAnonymousIdentity();
+        sessionStorage.setItem("echoIdentity", identity);
+    }
+
+    return identity;
+}
+
+const anonymousIdentity = getAnonymousIdentity();
+
+console.log("Your ECHO identity:", anonymousIdentity);
