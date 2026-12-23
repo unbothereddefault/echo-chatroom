@@ -330,3 +330,88 @@ const identityLabel = document.getElementById("identityLabel");
 if (identityLabel) {
     identityLabel.textContent = "You are " + anonymousIdentity;
 }
+// ECHO ANONYMOUS AVATAR SYSTEM
+
+const avatarOptions = [
+    "👻", "🎭", "🌙", "🐦‍⬛", "🌑",
+    "🦊", "🐺", "🦉", "🕷️", "👽",
+    "🤖", "👾", "🦇", "🌟", "🔥",
+    "💀", "🎃", "🪐", "☄️", "🌀",
+    "🧿", "🎩", "🥷", "🐉", "🦋"
+];
+
+const anonymousAvatar = document.getElementById("anonymousAvatar");
+const rerollAvatar = document.getElementById("rerollAvatar");
+const rerollStatus = document.getElementById("rerollStatus");
+
+function getAvatarKey() {
+    return identityMode && identityMode.value === "consistent"
+        ? "echoConsistentAvatar"
+        : "echoAvatar_" + roomId;
+}
+
+function getRerollKey() {
+    const mode = identityMode ? identityMode.value : "fresh";
+    return "echoRerolled_" + mode + "_" + roomId;
+}
+
+function updateAvatar() {
+    if (!anonymousAvatar) return;
+
+    const avatarKey = getAvatarKey();
+    let avatar = localStorage.getItem(avatarKey);
+
+    if (!avatar) {
+        avatar = avatarOptions[
+            Math.floor(Math.random() * avatarOptions.length)
+        ];
+
+        localStorage.setItem(avatarKey, avatar);
+    }
+
+    anonymousAvatar.textContent = avatar;
+
+    const alreadyRerolled = sessionStorage.getItem(getRerollKey());
+
+    if (rerollAvatar) {
+        rerollAvatar.disabled = !!alreadyRerolled;
+        rerollAvatar.textContent = alreadyRerolled
+            ? "Avatar already changed"
+            : "🔄 Change avatar";
+    }
+
+    if (rerollStatus) {
+        rerollStatus.textContent = alreadyRerolled
+            ? "No changes remaining"
+            : "1 avatar change available";
+    }
+}
+
+if (identityMode) {
+    identityMode.addEventListener("change", updateAvatar);
+}
+
+if (rerollAvatar) {
+    rerollAvatar.addEventListener("click", function() {
+        const rerollKey = getRerollKey();
+
+        if (sessionStorage.getItem(rerollKey)) return;
+
+        let newAvatar;
+
+        do {
+            newAvatar = avatarOptions[
+                Math.floor(Math.random() * avatarOptions.length)
+            ];
+        } while (
+            newAvatar === anonymousAvatar.textContent
+        );
+
+        localStorage.setItem(getAvatarKey(), newAvatar);
+        sessionStorage.setItem(rerollKey, "true");
+
+        updateAvatar();
+    });
+}
+
+updateAvatar();
