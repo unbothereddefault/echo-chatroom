@@ -18,14 +18,23 @@
         <div>
             <h2>🌙 Echo Room</h2>
             <p id="identityLabel">Connecting anonymously...</p>
-           <div class="avatar-settings">
-    <div id="anonymousAvatar" class="anonymous-avatar">👻</div>
+          <div class="identity-card">
 
-    <button type="button" id="rerollAvatar">
-        🔄 Change avatar
-    </button>
+    <div class="identity-avatar" id="anonymousAvatar">👻</div>
 
-    <small id="rerollStatus">1 avatar change available</small>
+    <div class="identity-details">
+        <p id="identityLabel">Connecting anonymously...</p>
+        <small>Your temporary ECHO identity</small>
+    </div>
+
+    <div class="avatar-settings">
+        <button type="button" id="rerollAvatar">
+            🔄 Change avatar
+        </button>
+
+        <small id="rerollStatus">1 avatar change available</small>
+    </div>
+
 </div>
          <div class="identity-settings">
     <label for="identityMode">Anonymous identity:</label>
