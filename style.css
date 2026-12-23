@@ -498,3 +498,15 @@ transform: scale(0.97);
     margin: 0;
     padding: 5px 10px;
 }
+/* ECHO REPLY QUOTE */
+
+.reply-quote {
+    background: rgba(155, 92, 255, 0.15);
+    border-left: 3px solid #9b5cff;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    color: #c49aff;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
