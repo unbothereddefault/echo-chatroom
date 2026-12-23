@@ -268,14 +268,19 @@ if (stickerButton && stickerPicker && chatMessages) {
 
 function generateAnonymousIdentity() {
     const identityTypes = [
-        "Ghost",
-        "Phantom",
-        "Echo",
-        "Shadow",
-        "Wanderer",
-        "Stranger",
-        "Specter"
-    ];
+    "Ghost", "Phantom", "Echo", "Shadow", "Wanderer",
+    "Stranger", "Specter", "Nova", "Raven", "Void",
+    "Drift", "Mirage", "Unknown", "Lunar", "Mystic",
+    "Whisper", "Phantom", "Nebula", "Vortex", "Frost",
+    "Rogue", "Cosmic", "Silent", "Lost", "Hidden",
+    "Clover", "Orbit", "Dusk", "Dawn", "Storm",
+    "Ember", "Blaze", "Fable", "Cipher", "Pixel",
+    "Glitch", "Hollow", "Velvet", "Onyx", "Azure",
+    "Comet", "Solar", "Arctic", "Shadow", "Nightfall",
+    "Dreamer", "Nomad", "Rebel", "Cinder", "Monarch",
+    "Sphinx", "Joker", "Wraith", "Horizon", "Ripple",
+    "Flicker", "Tundra", "Zenith", "Marble", "Sable"
+];
 
     const randomType =
         identityTypes[Math.floor(Math.random() * identityTypes.length)];
