@@ -50,8 +50,15 @@
         <button type="button" id="emojiButton">😊</button>
         <button type="button" id="stickerButton">🖼️</button>
     </div>
-
-    <form id="chatForm" class="chat-input-area">
+<div id="replyPreview" class="reply-preview" style="display:none;">
+    <div>
+        <small>Replying to:</small>
+        <p id="replyText"></p>
+    </div>
+    <button type="button" id="cancelReply">✕</button>
+</div>
+  
+  <form id="chatForm" class="chat-input-area">
         <input
             type="text"
             id="messageInput"
