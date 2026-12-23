@@ -152,7 +152,19 @@ if (chatForm && messageInput && chatMessages) {
         const time = document.createElement("small");
         time.textContent = "Just now";
 
-        message.append(username, content, time);
+       if (replyingTo) {
+    const replyQuote = document.createElement("div");
+    replyQuote.className = "reply-quote";
+    replyQuote.textContent = "↪ " + replyingTo;
+
+    message.appendChild(replyQuote);
+
+    replyingTo = null;
+    replyPreview.style.display = "none";
+    replyText.textContent = "";
+}
+
+message.append(username, content, time);
         chatMessages.appendChild(message);
 
         messageInput.value = "";
