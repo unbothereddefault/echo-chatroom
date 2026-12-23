@@ -40,5 +40,19 @@ specialCards[1].addEventListener("click", () => {
 });
 
 }
+// ECHO PRIVATE ROOM PASSWORD
+
+const roomVisibility = document.getElementById("roomVisibility");
+const passwordSection = document.getElementById("passwordSection");
+
+if (roomVisibility && passwordSection) {
+    roomVisibility.addEventListener("change", () => {
+        if (roomVisibility.value === "private") {
+            passwordSection.style.display = "block";
+        } else {
+            passwordSection.style.display = "none";
+        }
+    });
+}
 
 console.log("ECHO navigation initialized.");
