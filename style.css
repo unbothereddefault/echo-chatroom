@@ -581,3 +581,52 @@ transform: scale(0.97);
 .message.sent .message-avatar {
     text-align: right;
 }
+/* ECHO IDENTITY CARD */
+
+.identity-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1b1b29;
+    border: 1px solid #39304f;
+    border-radius: 14px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.identity-avatar {
+    font-size: 32px;
+    min-width: 42px;
+    text-align: center;
+}
+
+.identity-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.identity-details p {
+    color: #ffffff;
+    font-weight: bold;
+    margin: 0 0 5px;
+}
+
+.identity-details small,
+.avatar-settings small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.avatar-settings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.avatar-settings button {
+    width: auto;
+    margin: 0;
+    padding: 8px;
+    font-size: 12px;
+}
