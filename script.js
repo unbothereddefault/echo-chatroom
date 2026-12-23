@@ -322,10 +322,12 @@ function updateAnonymousIdentity(mode) {
 if (identityMode) {
     identityMode.addEventListener("change", function() {
         updateAnonymousIdentity(identityMode.value);
+        updateAvatar();
     });
 
     updateAnonymousIdentity(identityMode.value);
-} else {
+}
+ else {
     updateAnonymousIdentity("fresh");
 }
 // DISPLAY ECHO IDENTITY
