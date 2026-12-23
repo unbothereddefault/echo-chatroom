@@ -294,3 +294,10 @@ function getAnonymousIdentity() {
 const anonymousIdentity = getAnonymousIdentity();
 
 console.log("Your ECHO identity:", anonymousIdentity);
+// DISPLAY ECHO IDENTITY
+
+const identityLabel = document.getElementById("identityLabel");
+
+if (identityLabel) {
+    identityLabel.textContent = "You are " + anonymousIdentity;
+}
