@@ -556,3 +556,17 @@ transform: scale(0.97);
     border: none;
     border-radius: 12px;
 }
+/* ECHO SENT STICKERS */
+
+.sticker-message {
+    background: transparent;
+    font-size: 55px;
+    padding: 8px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.sticker-message:hover {
+    transform: scale(1.05);
+    transition: 0.2s ease;
+}
