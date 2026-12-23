@@ -159,3 +159,35 @@ if (chatForm && messageInput && chatMessages) {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     });
 }
+// ECHO MESSAGE REPLIES
+
+let replyingTo = null;
+
+const replyPreview = document.getElementById("replyPreview");
+const replyText = document.getElementById("replyText");
+const cancelReply = document.getElementById("cancelReply");
+
+if (chatMessages && replyPreview && replyText && cancelReply) {
+
+    chatMessages.addEventListener("click", function(event) {
+        const message = event.target.closest(".message");
+
+        if (!message) return;
+
+        const content = message.querySelector("p");
+
+        if (!content) return;
+
+        replyingTo = content.textContent;
+
+        replyText.textContent = replyingTo;
+        replyPreview.style.display = "flex";
+        messageInput.focus();
+    });
+
+    cancelReply.addEventListener("click", function() {
+        replyingTo = null;
+        replyPreview.style.display = "none";
+        replyText.textContent = "";
+    });
+}
