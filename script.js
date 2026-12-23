@@ -203,3 +203,32 @@ if (chatMessages && replyPreview && replyText && cancelReply) {
         replyText.textContent = "";
     });
 }
+// ECHO EMOJI PICKER
+
+const emojiButton = document.getElementById("emojiButton");
+const emojiPicker = document.getElementById("emojiPicker");
+
+if (emojiButton && emojiPicker && messageInput) {
+
+    emojiButton.addEventListener("click", function() {
+        emojiPicker.style.display =
+            emojiPicker.style.display === "none" ? "flex" : "none";
+    });
+
+    emojiPicker.addEventListener("click", function(event) {
+        if (event.target.tagName !== "BUTTON") return;
+
+        const emoji = event.target.textContent;
+        const start = messageInput.selectionStart;
+        const end = messageInput.selectionEnd;
+
+        messageInput.value =
+            messageInput.value.slice(0, start) +
+            emoji +
+            messageInput.value.slice(end);
+
+        messageInput.focus();
+        messageInput.selectionStart = messageInput.selectionEnd =
+            start + emoji.length;
+    });
+}
