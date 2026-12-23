@@ -56,3 +56,29 @@ if (roomVisibility && passwordSection) {
 }
 
 console.log("ECHO navigation initialized.");
+// ECHO ROOM FORM
+
+const roomForm = document.getElementById("roomForm");
+
+if (roomForm) {
+    roomForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const roomData = {
+            name: document.getElementById("roomName").value,
+            description: document.getElementById("roomDescription").value,
+            category: document.getElementById("roomCategory").value,
+            visibility: document.getElementById("roomVisibility").value,
+            password: document.getElementById("roomPassword").value,
+            duration: document.getElementById("roomDuration").value,
+            capacity: document.getElementById("roomCapacity").value,
+            emoji: document.getElementById("roomEmoji").value,
+            background: document.getElementById("roomBackground").value,
+            accent: document.getElementById("roomAccent").value
+        };
+
+        console.log("ECHO ROOM DATA:", roomData);
+
+        alert("Your room details have been collected!");
+    });
+}
