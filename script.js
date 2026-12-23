@@ -9,13 +9,12 @@ window.location.href = "home.html";
 });
 }
 
-// Create Room
 const createRoom = document.querySelector(".create");
 
 if (createRoom) {
-createRoom.addEventListener("click", () => {
-alert("Create Room feature coming next!");
-});
+    createRoom.addEventListener("click", () => {
+        window.location.href = "create-room.html";
+    });
 }
 
 // Explore Rooms
