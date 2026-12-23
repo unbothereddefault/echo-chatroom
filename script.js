@@ -144,7 +144,7 @@ if (chatForm && messageInput && chatMessages) {
 
         const username = document.createElement("span");
         username.className = "username";
-        username.textContent = "You";
+        username.textContent = anonymousIdentity;
 
         const content = document.createElement("p");
         content.textContent = messageText;
