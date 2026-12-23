@@ -141,7 +141,12 @@ if (chatForm && messageInput && chatMessages) {
 
         const message = document.createElement("div");
         message.className = "message sent";
-
+        
+        const avatar = document.createElement("span");
+avatar.className = "message-avatar";
+avatar.textContent = anonymousAvatar
+    ? anonymousAvatar.textContent
+    : "👻";
         const username = document.createElement("span");
         username.className = "username";
         username.textContent = anonymousIdentity;
