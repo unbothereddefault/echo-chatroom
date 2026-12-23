@@ -533,3 +533,26 @@ transform: scale(0.97);
     border: none;
     border-radius: 8px;
 }
+/* ECHO STICKER PICKER */
+
+.sticker-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #1b1b29;
+    border: 1px solid #39394b;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.sticker-picker button {
+    width: 55px;
+    height: 55px;
+    margin: 0;
+    padding: 5px;
+    font-size: 32px;
+    background: #29293a;
+    border: none;
+    border-radius: 12px;
+}
