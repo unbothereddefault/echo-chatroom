@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090910">
+    <title>ECHO - Chat Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+<main class="chat-container">
+
+    <header class="chat-header">
+        <button onclick="history.back()">←</button>
+
+        <div>
+            <h2>🌙 Echo Room</h2>
+            <p>Anonymous conversation</p>
+        </div>
+
+        <div class="room-timer">05:00</div>
+    </header>
+
+    <div class="room-info">
+        <span>👥 1 participant</span>
+        <span>⏳ Temporary room</span>
+    </div>
+
+    <section class="chat-messages" id="chatMessages">
+        <div class="system-message">
+            Welcome to ECHO. Your conversation starts here.
+        </div>
+
+        <div class="message received">
+            <span class="username">Anonymous Ghost</span>
+            <p>Hey! Anyone here?</p>
+            <small>Just now</small>
+        </div>
+
+        <div class="message sent">
+            <span class="username">You</span>
+            <p>I'm here 👋</p>
+            <small>Just now</small>
+        </div>
+    </section>
+
+    <div class="chat-tools">
+        <button type="button" id="emojiButton">😊</button>
+        <button type="button" id="stickerButton">🖼️</button>
+    </div>
+
+    <form id="chatForm" class="chat-input-area">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Send a message..."
+            maxlength="500"
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit">➤</button>
+    </form>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
