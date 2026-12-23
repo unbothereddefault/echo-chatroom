@@ -125,3 +125,37 @@ if (previewCard) {
 
     updateRoomPreview();
 }
+// ECHO LOCAL CHAT MESSAGING
+
+const chatForm = document.getElementById("chatForm");
+const messageInput = document.getElementById("messageInput");
+const chatMessages = document.getElementById("chatMessages");
+
+if (chatForm && messageInput && chatMessages) {
+    chatForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const messageText = messageInput.value.trim();
+
+        if (!messageText) return;
+
+        const message = document.createElement("div");
+        message.className = "message sent";
+
+        const username = document.createElement("span");
+        username.className = "username";
+        username.textContent = "You";
+
+        const content = document.createElement("p");
+        content.textContent = messageText;
+
+        const time = document.createElement("small");
+        time.textContent = "Just now";
+
+        message.append(username, content, time);
+        chatMessages.appendChild(message);
+
+        messageInput.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+}
