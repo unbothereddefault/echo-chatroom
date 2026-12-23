@@ -66,6 +66,23 @@
                 maxlength="150"
                 required
             ></textarea>
+<label for="roomCategory">Room category</label>
+<input type="text" id="roomCategory" list="categoryOptions"
+placeholder="Choose or create a category" required>
+
+<datalist id="categoryOptions">
+    <option value="Music">
+    <option value="Gaming">
+    <option value="Relationships">
+    <option value="Confessions">
+    <option value="Random">
+    <option value="Study">
+    <option value="Life">
+</datalist>
+
+<label for="roomPassword">Room password (optional)</label>
+<input type="password" id="roomPassword"
+placeholder="Leave blank for no password" maxlength="30">
 
             <label>Room visibility</label>
 
