@@ -169,7 +169,7 @@ avatar.textContent = anonymousAvatar
     replyText.textContent = "";
 }
 
-message.append(username, content, time);
+message.append(avatar, username, content, time);
         chatMessages.appendChild(message);
 
         messageInput.value = "";
