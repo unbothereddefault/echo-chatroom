@@ -232,3 +232,30 @@ if (emojiButton && emojiPicker && messageInput) {
             start + emoji.length;
     });
 }
+// ECHO STICKER FUNCTIONALITY
+
+const stickerButton = document.getElementById("stickerButton");
+const stickerPicker = document.getElementById("stickerPicker");
+
+if (stickerButton && stickerPicker && chatMessages) {
+
+    stickerButton.addEventListener("click", function() {
+        stickerPicker.style.display =
+            stickerPicker.style.display === "none" ? "flex" : "none";
+    });
+
+    stickerPicker.addEventListener("click", function(event) {
+        const button = event.target.closest("[data-sticker]");
+
+        if (!button) return;
+
+        const sticker = document.createElement("div");
+        sticker.className = "message sent sticker-message";
+        sticker.textContent = button.dataset.sticker;
+
+        chatMessages.appendChild(sticker);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        stickerPicker.style.display = "none";
+    });
+}
