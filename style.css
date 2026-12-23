@@ -570,3 +570,14 @@ transform: scale(0.97);
     transform: scale(1.05);
     transition: 0.2s ease;
 }
+/* ECHO MESSAGE AVATARS */
+
+.message-avatar {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.message.sent .message-avatar {
+    text-align: right;
+}
