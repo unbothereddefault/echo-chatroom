@@ -82,3 +82,46 @@ if (roomForm) {
         alert("Your room details have been collected!");
     });
 }
+// ECHO LIVE ROOM PREVIEW
+
+const previewName = document.getElementById("previewName");
+const previewDescription = document.getElementById("previewDescription");
+const previewCategory = document.getElementById("previewCategory");
+const previewCard = document.getElementById("previewCard");
+
+const roomNameInput = document.getElementById("roomName");
+const roomDescriptionInput = document.getElementById("roomDescription");
+const roomCategoryInput = document.getElementById("roomCategory");
+const roomEmojiInput = document.getElementById("roomEmoji");
+const roomBackgroundInput = document.getElementById("roomBackground");
+const roomAccentInput = document.getElementById("roomAccent");
+
+if (previewCard) {
+    function updateRoomPreview() {
+        previewName.textContent =
+            (roomEmojiInput.value || "🌙") + " " +
+            (roomNameInput.value || "Your room name");
+
+        previewDescription.textContent =
+            roomDescriptionInput.value || "Your room description will appear here.";
+
+        previewCategory.textContent =
+            roomCategoryInput.value || "General";
+
+        previewCard.style.background = roomBackgroundInput.value;
+        previewCard.style.borderColor = roomAccentInput.value;
+    }
+
+    [
+        roomNameInput,
+        roomDescriptionInput,
+        roomCategoryInput,
+        roomEmojiInput,
+        roomBackgroundInput,
+        roomAccentInput
+    ].forEach(input => {
+        input.addEventListener("input", updateRoomPreview);
+    });
+
+    updateRoomPreview();
+}
