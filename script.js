@@ -1,12 +1,13 @@
+// ==========================================
 // ECHO NAVIGATION
+// ==========================================
 
-// Welcome page navigation
 const enterButton = document.getElementById("enterButton");
 
 if (enterButton) {
-enterButton.addEventListener("click", () => {
-window.location.href = "home.html";
-});
+    enterButton.addEventListener("click", () => {
+        window.location.href = "home.html";
+    });
 }
 
 const createRoom = document.querySelector(".create");
@@ -17,46 +18,47 @@ if (createRoom) {
     });
 }
 
-// Explore Rooms
 const exploreRooms = document.querySelector(".explore");
 
 if (exploreRooms) {
-exploreRooms.addEventListener("click", () => {
-alert("Explore Rooms feature coming soon!");
-});
+    exploreRooms.addEventListener("click", () => {
+        alert("Explore Rooms feature coming soon!");
+    });
 }
 
-// Daily Echo and Random Echo
 const specialCards = document.querySelectorAll(".special-card");
 
 if (specialCards.length >= 2) {
+    specialCards[0].addEventListener("click", () => {
+        alert("Daily Echo is coming soon!");
+    });
 
-specialCards[0].addEventListener("click", () => {
-    alert("Daily Echo is coming soon!");
-});
-
-specialCards[1].addEventListener("click", () => {
-    alert("Random Echo is coming soon!");
-});
-
+    specialCards[1].addEventListener("click", () => {
+        alert("Random Echo is coming soon!");
+    });
 }
+
+console.log("ECHO navigation initialized.");
+
+
+// ==========================================
 // ECHO PRIVATE ROOM PASSWORD
+// ==========================================
 
 const roomVisibility = document.getElementById("roomVisibility");
 const passwordSection = document.getElementById("passwordSection");
 
 if (roomVisibility && passwordSection) {
     roomVisibility.addEventListener("change", () => {
-        if (roomVisibility.value === "private") {
-            passwordSection.style.display = "block";
-        } else {
-            passwordSection.style.display = "none";
-        }
+        passwordSection.style.display =
+            roomVisibility.value === "private" ? "block" : "none";
     });
 }
 
-console.log("ECHO navigation initialized.");
+
+// ==========================================
 // ECHO ROOM FORM
+// ==========================================
 
 const roomForm = document.getElementById("roomForm");
 
@@ -82,7 +84,11 @@ if (roomForm) {
         alert("Your room details have been collected!");
     });
 }
+
+
+// ==========================================
 // ECHO LIVE ROOM PREVIEW
+// ==========================================
 
 const previewName = document.getElementById("previewName");
 const previewDescription = document.getElementById("previewDescription");
@@ -96,14 +102,26 @@ const roomEmojiInput = document.getElementById("roomEmoji");
 const roomBackgroundInput = document.getElementById("roomBackground");
 const roomAccentInput = document.getElementById("roomAccent");
 
-if (previewCard) {
+if (
+    previewCard &&
+    previewName &&
+    previewDescription &&
+    previewCategory &&
+    roomNameInput &&
+    roomDescriptionInput &&
+    roomCategoryInput &&
+    roomEmojiInput &&
+    roomBackgroundInput &&
+    roomAccentInput
+) {
     function updateRoomPreview() {
         previewName.textContent =
             (roomEmojiInput.value || "🌙") + " " +
             (roomNameInput.value || "Your room name");
 
         previewDescription.textContent =
-            roomDescriptionInput.value || "Your room description will appear here.";
+            roomDescriptionInput.value ||
+            "Your room description will appear here.";
 
         previewCategory.textContent =
             roomCategoryInput.value || "General";
@@ -125,193 +143,27 @@ if (previewCard) {
 
     updateRoomPreview();
 }
-// ECHO FIREBASE REAL-TIME MESSAGING
 
-const chatForm = document.getElementById("chatForm");
-const messageInput = document.getElementById("messageInput");
-const chatMessages = document.getElementById("chatMessages");
 
-const messagesRef = database.ref("rooms/" + roomId + "/messages");
-
-function displayMessage(data) {
-    const message = document.createElement("div");
-
-    message.className = "message";
-
-    if (data.identity === anonymousIdentity) {
-        message.classList.add("sent");
-    } else {
-        message.classList.add("received");
-    }
-
-    if (data.reply) {
-        const replyQuote = document.createElement("div");
-        replyQuote.className = "reply-quote";
-        replyQuote.textContent = "↪ " + data.reply;
-        message.appendChild(replyQuote);
-    }
-
-    const avatar = document.createElement("span");
-    avatar.className = "message-avatar";
-    avatar.textContent = data.avatar || "👻";
-
-    const username = document.createElement("span");
-    username.className = "username";
-    username.textContent = data.identity || "Anonymous";
-
-    const content = document.createElement("p");
-    content.textContent = data.text || "";
-
-    const time = document.createElement("small");
-    time.textContent = data.timestamp
-        ? new Date(data.timestamp).toLocaleTimeString()
-        : "Just now";
-
-    message.append(avatar, username, content, time);
-
-    chatMessages.appendChild(message);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-// Receive messages from everyone in this room
-messagesRef.on("child_added", function(snapshot) {
-    displayMessage(snapshot.val());
-});
-
-// Send messages to Firebase
-if (chatForm && messageInput && chatMessages) {
-    chatForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const messageText = messageInput.value.trim();
-
-        if (!messageText) return;
-
-        messagesRef.push({
-            text: messageText,
-            identity: anonymousIdentity,
-            avatar: anonymousAvatar
-                ? anonymousAvatar.textContent
-                : "👻",
-            reply: replyingTo || "",
-            timestamp: firebase.database.ServerValue.TIMESTAMP
-        });
-
-        messageInput.value = "";
-
-        replyingTo = null;
-
-        if (replyPreview) {
-            replyPreview.style.display = "none";
-            replyText.textContent = "";
-        }
-    });
-}
-// ECHO MESSAGE REPLIES
-
-let replyingTo = null;
-
-const replyPreview = document.getElementById("replyPreview");
-const replyText = document.getElementById("replyText");
-const cancelReply = document.getElementById("cancelReply");
-
-if (chatMessages && replyPreview && replyText && cancelReply) {
-
-    chatMessages.addEventListener("click", function(event) {
-        const message = event.target.closest(".message");
-
-        if (!message) return;
-
-        const content = message.querySelector("p");
-
-        if (!content) return;
-
-        replyingTo = content.textContent;
-
-        replyText.textContent = replyingTo;
-        replyPreview.style.display = "flex";
-        messageInput.focus();
-    });
-
-    cancelReply.addEventListener("click", function() {
-        replyingTo = null;
-        replyPreview.style.display = "none";
-        replyText.textContent = "";
-    });
-}
-// ECHO EMOJI PICKER
-
-const emojiButton = document.getElementById("emojiButton");
-const emojiPicker = document.getElementById("emojiPicker");
-
-if (emojiButton && emojiPicker && messageInput) {
-
-    emojiButton.addEventListener("click", function() {
-        emojiPicker.style.display =
-            emojiPicker.style.display === "none" ? "flex" : "none";
-    });
-
-    emojiPicker.addEventListener("click", function(event) {
-        if (event.target.tagName !== "BUTTON") return;
-
-        const emoji = event.target.textContent;
-        const start = messageInput.selectionStart;
-        const end = messageInput.selectionEnd;
-
-        messageInput.value =
-            messageInput.value.slice(0, start) +
-            emoji +
-            messageInput.value.slice(end);
-
-        messageInput.focus();
-        messageInput.selectionStart = messageInput.selectionEnd =
-            start + emoji.length;
-    });
-}
-// ECHO STICKER FUNCTIONALITY
-
-const stickerButton = document.getElementById("stickerButton");
-const stickerPicker = document.getElementById("stickerPicker");
-
-if (stickerButton && stickerPicker && chatMessages) {
-
-    stickerButton.addEventListener("click", function() {
-        stickerPicker.style.display =
-            stickerPicker.style.display === "none" ? "flex" : "none";
-    });
-
-    stickerPicker.addEventListener("click", function(event) {
-        const button = event.target.closest("[data-sticker]");
-
-        if (!button) return;
-
-        const sticker = document.createElement("div");
-        sticker.className = "message sent sticker-message";
-        sticker.textContent = button.dataset.sticker;
-
-        chatMessages.appendChild(sticker);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-
-        stickerPicker.style.display = "none";
-    });
-}
+// ==========================================
 // ECHO ANONYMOUS IDENTITY
+// ==========================================
 
 function generateAnonymousIdentity() {
     const identityTypes = [
-    "Ghost", "Phantom", "Echo", "Shadow", "Wanderer",
-    "Stranger", "Specter", "Nova", "Raven", "Void",
-    "Drift", "Mirage", "Unknown", "Lunar", "Mystic",
-    "Whisper", "Phantom", "Nebula", "Vortex", "Frost",
-    "Rogue", "Cosmic", "Silent", "Lost", "Hidden",
-    "Clover", "Orbit", "Dusk", "Dawn", "Storm",
-    "Ember", "Blaze", "Fable", "Cipher", "Pixel",
-    "Glitch", "Hollow", "Velvet", "Onyx", "Azure",
-    "Comet", "Solar", "Arctic", "Shadow", "Nightfall",
-    "Dreamer", "Nomad", "Rebel", "Cinder", "Monarch",
-    "Sphinx", "Joker", "Wraith", "Horizon", "Ripple",
-    "Flicker", "Tundra", "Zenith", "Marble", "Sable"
-];
+        "Ghost", "Phantom", "Echo", "Shadow", "Wanderer",
+        "Stranger", "Specter", "Nova", "Raven", "Void",
+        "Drift", "Mirage", "Unknown", "Lunar", "Mystic",
+        "Whisper", "Nebula", "Vortex", "Frost", "Rogue",
+        "Cosmic", "Silent", "Lost", "Hidden", "Clover",
+        "Orbit", "Dusk", "Dawn", "Storm", "Ember",
+        "Blaze", "Fable", "Cipher", "Pixel", "Glitch",
+        "Hollow", "Velvet", "Onyx", "Azure", "Comet",
+        "Solar", "Arctic", "Nightfall", "Dreamer", "Nomad",
+        "Rebel", "Cinder", "Monarch", "Sphinx", "Joker",
+        "Wraith", "Horizon", "Ripple", "Flicker", "Tundra",
+        "Zenith", "Marble", "Sable"
+    ];
 
     const randomType =
         identityTypes[Math.floor(Math.random() * identityTypes.length)];
@@ -355,25 +207,10 @@ function updateAnonymousIdentity(mode) {
     console.log("Your ECHO identity:", anonymousIdentity);
 }
 
-if (identityMode) {
-    identityMode.addEventListener("change", function() {
-        updateAnonymousIdentity(identityMode.value);
-        updateAvatar();
-    });
 
-    updateAnonymousIdentity(identityMode.value);
-}
- else {
-    updateAnonymousIdentity("fresh");
-}
-// DISPLAY ECHO IDENTITY
-
-const identityLabel = document.getElementById("identityLabel");
-
-if (identityLabel) {
-    identityLabel.textContent = "You are " + anonymousIdentity;
-}
+// ==========================================
 // ECHO ANONYMOUS AVATAR SYSTEM
+// ==========================================
 
 const avatarOptions = [
     "👻", "🎭", "🌙", "🐦‍⬛", "🌑",
@@ -395,6 +232,7 @@ function getAvatarKey() {
 
 function getRerollKey() {
     const mode = identityMode ? identityMode.value : "fresh";
+
     return "echoRerolled_" + mode + "_" + roomId;
 }
 
@@ -402,6 +240,7 @@ function updateAvatar() {
     if (!anonymousAvatar) return;
 
     const avatarKey = getAvatarKey();
+
     let avatar = localStorage.getItem(avatarKey);
 
     if (!avatar) {
@@ -418,6 +257,7 @@ function updateAvatar() {
 
     if (rerollAvatar) {
         rerollAvatar.disabled = !!alreadyRerolled;
+
         rerollAvatar.textContent = alreadyRerolled
             ? "Avatar already changed"
             : "🔄 Change avatar";
@@ -430,9 +270,22 @@ function updateAvatar() {
     }
 }
 
+
+// Initialize identity
+
 if (identityMode) {
-    identityMode.addEventListener("change", updateAvatar);
+    identityMode.addEventListener("change", function() {
+        updateAnonymousIdentity(identityMode.value);
+        updateAvatar();
+    });
+
+    updateAnonymousIdentity(identityMode.value);
+} else {
+    updateAnonymousIdentity("fresh");
 }
+
+
+// Avatar reroll
 
 if (rerollAvatar) {
     rerollAvatar.addEventListener("click", function() {
@@ -447,6 +300,7 @@ if (rerollAvatar) {
                 Math.floor(Math.random() * avatarOptions.length)
             ];
         } while (
+            anonymousAvatar &&
             newAvatar === anonymousAvatar.textContent
         );
 
@@ -458,3 +312,253 @@ if (rerollAvatar) {
 }
 
 updateAvatar();
+
+
+// ==========================================
+// ECHO MESSAGE REPLIES
+// ==========================================
+
+let replyingTo = null;
+
+const replyPreview = document.getElementById("replyPreview");
+const replyText = document.getElementById("replyText");
+const cancelReply = document.getElementById("cancelReply");
+
+const chatForm = document.getElementById("chatForm");
+const messageInput = document.getElementById("messageInput");
+const chatMessages = document.getElementById("chatMessages");
+
+if (chatMessages && replyPreview && replyText && cancelReply) {
+
+    chatMessages.addEventListener("click", function(event) {
+        const message = event.target.closest(".message");
+
+        if (!message) return;
+
+        const content = message.querySelector("p");
+
+        if (!content) return;
+
+        replyingTo = content.textContent;
+
+        replyText.textContent = replyingTo;
+        replyPreview.style.display = "flex";
+
+        if (messageInput) {
+            messageInput.focus();
+        }
+    });
+
+    cancelReply.addEventListener("click", function() {
+        replyingTo = null;
+        replyPreview.style.display = "none";
+        replyText.textContent = "";
+    });
+}
+
+
+// ==========================================
+// ECHO EMOJI PICKER
+// ==========================================
+
+const emojiButton = document.getElementById("emojiButton");
+const emojiPicker = document.getElementById("emojiPicker");
+
+if (emojiButton && emojiPicker && messageInput) {
+
+    emojiButton.addEventListener("click", function() {
+        emojiPicker.style.display =
+            emojiPicker.style.display === "none" ? "flex" : "none";
+    });
+
+    emojiPicker.addEventListener("click", function(event) {
+        if (event.target.tagName !== "BUTTON") return;
+
+        const emoji = event.target.textContent;
+
+        const start = messageInput.selectionStart;
+        const end = messageInput.selectionEnd;
+
+        messageInput.value =
+            messageInput.value.slice(0, start) +
+            emoji +
+            messageInput.value.slice(end);
+
+        messageInput.focus();
+
+        messageInput.selectionStart =
+        messageInput.selectionEnd = start + emoji.length;
+    });
+}
+
+
+// ==========================================
+// ECHO STICKER FUNCTIONALITY
+// ==========================================
+
+const stickerButton = document.getElementById("stickerButton");
+const stickerPicker = document.getElementById("stickerPicker");
+
+if (stickerButton && stickerPicker && chatMessages) {
+
+    stickerButton.addEventListener("click", function() {
+        stickerPicker.style.display =
+            stickerPicker.style.display === "none" ? "flex" : "none";
+    });
+
+    stickerPicker.addEventListener("click", function(event) {
+        const button = event.target.closest("[data-sticker]");
+
+        if (!button) return;
+
+        const sticker = document.createElement("div");
+
+        sticker.className = "message sent sticker-message";
+        sticker.textContent = button.dataset.sticker;
+
+        chatMessages.appendChild(sticker);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        stickerPicker.style.display = "none";
+    });
+}
+
+
+// ==========================================
+// ECHO FIREBASE REAL-TIME MESSAGING
+// ==========================================
+
+if (
+    chatForm &&
+    messageInput &&
+    chatMessages &&
+    typeof firebase !== "undefined" &&
+    firebase.apps.length > 0
+) {
+
+    const messagesRef = firebase.database()
+        .ref("rooms/" + roomId + "/messages");
+
+
+    // Display messages
+
+    function displayMessage(data) {
+        if (!data) return;
+
+        const message = document.createElement("div");
+
+        message.className = "message";
+
+        if (data.identity === anonymousIdentity) {
+            message.classList.add("sent");
+        } else {
+            message.classList.add("received");
+        }
+
+        if (data.reply) {
+            const replyQuote = document.createElement("div");
+
+            replyQuote.className = "reply-quote";
+            replyQuote.textContent = "↪ " + data.reply;
+
+            message.appendChild(replyQuote);
+        }
+
+        const avatar = document.createElement("span");
+
+        avatar.className = "message-avatar";
+        avatar.textContent = data.avatar || "👻";
+
+        const username = document.createElement("span");
+
+        username.className = "username";
+        username.textContent = data.identity || "Anonymous";
+
+        const content = document.createElement("p");
+
+        content.textContent = data.text || "";
+
+        const time = document.createElement("small");
+
+        time.textContent = data.timestamp
+            ? new Date(data.timestamp).toLocaleTimeString()
+            : "Just now";
+
+        message.append(avatar, username, content, time);
+
+        chatMessages.appendChild(message);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+
+    // Receive messages
+
+    messagesRef.on(
+        "child_added",
+
+        function(snapshot) {
+            displayMessage(snapshot.val());
+        },
+
+        function(error) {
+            console.error("ECHO Firebase error:", error);
+
+            alert("Unable to load messages. Check database permissions.");
+        }
+    );
+
+
+    // Send messages
+
+    chatForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const messageText = messageInput.value.trim();
+
+        if (!messageText) return;
+
+        messagesRef.push({
+            text: messageText,
+
+            identity: anonymousIdentity,
+
+            avatar: anonymousAvatar
+                ? anonymousAvatar.textContent
+                : "👻",
+
+            reply: replyingTo || "",
+
+            timestamp: firebase.database.ServerValue.TIMESTAMP
+
+        }).then(() => {
+
+            messageInput.value = "";
+
+            replyingTo = null;
+
+            if (replyPreview) {
+                replyPreview.style.display = "none";
+            }
+
+            if (replyText) {
+                replyText.textContent = "";
+            }
+
+        }).catch(error => {
+
+            console.error("ECHO message sending error:", error);
+
+            alert("Message could not be sent. Please try again.");
+
+        });
+    });
+
+} else if (chatForm) {
+
+    console.warn("ECHO Firebase is not available on this page.");
+
+}
+
+console.log("ECHO script initialized.");
