@@ -114,8 +114,17 @@ firebase.auth().signInAnonymously()
 .then(() => {
  database.ref("rooms").on("value", snapshot => {
    rooms = snapshot.val() || {};
+
+   console.log("ROOM DATA:", rooms);
+   console.log("ROOM COUNT:", Object.keys(rooms).length);
+
    displayRooms();
- });
+
+}, error => {
+   console.error("FIREBASE ERROR:", error);
+   roomList.innerHTML =
+     '<div class="empty">Firebase error: ' + error.message + '</div>';
+});
 })
 .catch(error => {
  roomList.innerHTML = '<div class="empty">Could not connect. Refresh the page.</div>';
