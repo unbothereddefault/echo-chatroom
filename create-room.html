@@ -157,5 +157,24 @@ placeholder="Choose or create a category" required>
 
     <script src="script.js"></script>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyBEX0PB9obhP0c7wrGekyireCRdTXugA7o",
+    authDomain: "echo-chatroom.firebaseapp.com",
+    databaseURL: "https://echo-chatroom-default-rtdb.firebaseio.com",
+    projectId: "echo-chatroom",
+    storageBucket: "echo-chatroom.firebasestorage.app",
+    messagingSenderId: "608409354538",
+    appId: "1:608409354538:web:85ce4f91b0c5b9b01fde53"
+};
+
+firebase.initializeApp(firebaseConfig);
+</script>
+
+<script src="script.js"></script>
 </body>
 </html>
