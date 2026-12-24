@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090910">
+<title>Explore Rooms — ECHO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090910;color:white;
+ font-family:Arial,sans-serif;padding:22px 16px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:27px;letter-spacing:2px}
+h1 span{color:#a66bff}
+.back{color:#aaa;text-decoration:none}
+.container{max-width:650px;margin:auto}
+.intro{margin:35px 0 25px}
+.intro small{color:#a66bff;letter-spacing:3px}
+.intro h2{font-size:32px;margin:10px 0}
+.intro p{color:#999}
+input,select{
+ width:100%;padding:15px;margin:7px 0;
+ background:#171721;color:white;border:1px solid #30303d;
+ border-radius:10px;font-size:15px;
+}
+.filters{display:flex;gap:10px}
+.filters select{flex:1}
+#roomList{margin-top:22px}
+.card{
+ background:#151520;border:1px solid #292938;
+ border-radius:15px;padding:18px;margin-bottom:13px;
+}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.emoji{font-size:28px}
+.badge{font-size:11px;color:#b88aff;background:#292039;padding:6px 9px;border-radius:20px}
+.card h3{margin:14px 0 7px}
+.description{color:#aaa;font-size:13px}
+.details{display:flex;gap:15px;color:#999;font-size:12px;margin:17px 0}
+.join{
+ width:100%;padding:13px;border:0;border-radius:9px;
+ background:#873bdb;color:white;font-weight:bold;font-size:15px;
+}
+.join:active{opacity:.7}
+.empty{text-align:center;color:#888;padding:35px 10px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>ECHO<span>.</span></h1>
+<a href="home.html" class="back">← Home</a>
+</header>
+
+<section class="intro">
+<small>DISCOVER CONVERSATIONS</small>
+<h2>Find your people.</h2>
+<p>Somewhere, a conversation is waiting for you.</p>
+</section>
+
+<input id="search" type="text" placeholder="Search rooms...">
+
+<div class="filters">
+<select id="category">
+<option value="all">All categories</option>
+<option value="General">General</option>
+<option value="Music">Music</option>
+<option value="Gaming">Gaming</option>
+<option value="Relationships">Relationships</option>
+<option value="Confessions">Confessions</option>
+<option value="Random">Random</option>
+</select>
+
+<select id="visibility">
+<option value="all">All rooms</option>
+<option value="public">Public</option>
+<option value="private">Private</option>
+</select>
+</div>
+
+<div id="roomList">
+<div class="empty">Loading rooms...</div>
+</div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyBEX0PB9obhP0c7wrGekyireCRdTXugA7o",
+ authDomain: "echo-chatroom.firebaseapp.com",
+ databaseURL: "https://echo-chatroom-default-rtdb.firebaseio.com",
+ projectId: "echo-chatroom",
+ storageBucket: "echo-chatroom.firebasestorage.app",
+ messagingSenderId: "608409354538",
+ appId: "1:608409354538:web:85ce4f91b0c5b9b01fde53"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const database = firebase.database();
+const roomList = document.getElementById("roomList");
+
+let rooms = {};
+
+firebase.auth().signInAnonymously()
+.then(() => {
+ database.ref("rooms").on("value", snapshot => {
+   rooms = snapshot.val() || {};
+   displayRooms();
+ });
+})
+.catch(error => {
+ roomList.innerHTML = '<div class="empty">Could not connect. Refresh the page.</div>';
+ console.error(error);
+});
+
+function displayRooms(){
+
+ const search = document.getElementById("search").value.toLowerCase();
+ const category = document.getElementById("category").value;
+ const visibility = document.getElementById("visibility").value;
+
+ roomList.innerHTML = "";
+
+ let found = 0;
+
+ Object.entries(rooms).forEach(([id, room]) => {
+
+   if(!room || room.status !== "active") return;
+   if(!room.expiresAt || room.expiresAt <= Date.now()) return;
+
+   const type = (room.visibility || "public").toLowerCase();
+
+   if(!["public","private"].includes(type)) return;
+
+   if(!room.name || !room.name.toLowerCase().includes(search)) return;
+
+   if(category !== "all" && room.category !== category) return;
+
+   if(visibility !== "all" && type !== visibility) return;
+
+   found++;
+
+   const remaining = room.expiresAt - Date.now();
+   const hours = Math.floor(remaining / 3600000);
+   const minutes = Math.floor((remaining % 3600000) / 60000);
+
+   const card = document.createElement("div");
+   card.className = "card";
+
+   const top = document.createElement("div");
+   top.className = "card-top";
+
+   const emoji = document.createElement("span");
+   emoji.className = "emoji";
+   emoji.textContent = room.emoji || "💬";
+
+   const badge = document.createElement("span");
+   badge.className = "badge";
+   badge.textContent = type === "private" ? "🔒 PRIVATE" : "🌐 PUBLIC";
+
+   top.append(emoji, badge);
+
+   const title = document.createElement("h3");
+   title.textContent = room.name;
+
+   const description = document.createElement("p");
+   description.className = "description";
+   description.textContent = room.description || "A new conversation awaits.";
+
+   const details = document.createElement("div");
+   details.className = "details";
+   details.textContent =
+     "👥 " + (room.participants || 1) +
+     " participants  •  " + (room.category || "General") +
+     "  •  ⏳ " + hours + "h " + minutes + "m";
+
+   const button = document.createElement("button");
+   button.className = "join";
+   button.textContent = type === "private" ? "Enter with password" : "Join room";
+
+   button.onclick = () => enterRoom(id, room);
+
+   card.append(top, title, description, details, button);
+   roomList.appendChild(card);
+
+ });
+
+ if(found === 0){
+   roomList.innerHTML =
+     '<div class="empty">No rooms found. Why not create one?</div>';
+ }
+}
+
+async function enterRoom(id, room){
+
+ if(room.expiresAt <= Date.now()){
+   alert("This room has expired.");
+   return;
+ }
+
+ if((room.visibility || "public").toLowerCase() === "private"){
+
+   const password = prompt("Enter this room's password:");
+
+   if(password === null) return;
+
+   if(!room.passwordHash){
+     alert("This room has no password configured.");
+     return;
+   }
+
+   const encoded = new TextEncoder().encode(password);
+   const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
+
+   const hash = Array.from(new Uint8Array(hashBuffer))
+     .map(b => b.toString(16).padStart(2,"0"))
+     .join("");
+
+   if(hash !== room.passwordHash){
+     alert("Incorrect password.");
+     return;
+   }
+ }
+
+ window.location.href = "room.html?room=" + encodeURIComponent(id);
+}
+
+document.getElementById("search").addEventListener("input", displayRooms);
+document.getElementById("category").addEventListener("change", displayRooms);
+document.getElementById("visibility").addEventListener("change", displayRooms);
+
+setInterval(displayRooms, 30000);
+</script>
+
+</body>
+</html>
