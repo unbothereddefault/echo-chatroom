@@ -55,36 +55,122 @@ if (roomVisibility && passwordSection) {
     });
 }
 
-
 // ==========================================
-// ECHO ROOM FORM
+// ECHO ROOM FORM — FIREBASE
 // ==========================================
 
 const roomForm = document.getElementById("roomForm");
 
 if (roomForm) {
-    roomForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+roomForm.addEventListener("submit", async function(event) {
+event.preventDefault();
+
+    const submitButton = roomForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Creating room...";
+    }
+
+    try {
+        if (
+            typeof firebase === "undefined" ||
+            !firebase.apps.length
+        ) {
+            throw new Error("Firebase is not connected.");
+        }
+
+        const auth = firebase.auth();
+        const database = firebase.database();
+
+        const userCredential = await auth.signInAnonymously();
+        const user = userCredential.user;
+
+        const durationSelect =
+            document.getElementById("roomDuration");
+
+        const durationText =
+            durationSelect.selectedOptions[0].textContent ||
+            durationSelect.value;
+
+        const durationMatch = durationText.match(/\d+/);
+
+        if (!durationMatch) {
+            throw new Error("Please select a valid room duration.");
+        }
+
+        const amount = Number(durationMatch[0]);
+
+        let durationMs;
+
+        if (/day/i.test(durationText)) {
+            durationMs = amount * 24 * 60 * 60 * 1000;
+        } else if (/hour|hr/i.test(durationText)) {
+            durationMs = amount * 60 * 60 * 1000;
+        } else {
+            durationMs = amount * 60 * 1000;
+        }
+
+        const password = document.getElementById(
+            "roomPassword"
+        ).value;
+
+        let passwordHash = "";
+
+        if (password) {
+            const encoded = new TextEncoder().encode(password);
+            const hash = await crypto.subtle.digest(
+                "SHA-256",
+                encoded
+            );
+
+            passwordHash = Array.from(new Uint8Array(hash))
+                .map(byte => byte.toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        const now = Date.now();
 
         const roomData = {
-            name: document.getElementById("roomName").value,
-            description: document.getElementById("roomDescription").value,
+            name: document.getElementById("roomName").value.trim(),
+            description: document.getElementById("roomDescription").value.trim(),
             category: document.getElementById("roomCategory").value,
             visibility: document.getElementById("roomVisibility").value,
-            password: document.getElementById("roomPassword").value,
-            duration: document.getElementById("roomDuration").value,
-            capacity: document.getElementById("roomCapacity").value,
+            passwordHash: passwordHash,
+            duration: durationMs,
+            capacity: Number(document.getElementById("roomCapacity").value),
             emoji: document.getElementById("roomEmoji").value,
             background: document.getElementById("roomBackground").value,
-            accent: document.getElementById("roomAccent").value
+            accent: document.getElementById("roomAccent").value,
+            hostUid: user.uid,
+            createdAt: now,
+            expiresAt: now + durationMs,
+            status: "active",
+            participants: 1
         };
 
-        console.log("ECHO ROOM DATA:", roomData);
+        const newRoomRef = database.ref("rooms").push();
 
-        alert("Your room details have been collected!");
-    });
+        await newRoomRef.set(roomData);
+
+        window.location.href =
+            "room.html?room=" + newRoomRef.key;
+
+    } catch (error) {
+        console.error("Room creation failed:", error);
+
+        alert("Could not create your room: " + error.message);
+
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "Create Room";
+        }
+    }
+});
+
 }
-
 
 // ==========================================
 // ECHO LIVE ROOM PREVIEW
