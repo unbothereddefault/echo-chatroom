@@ -665,6 +665,16 @@ if (
                 const messageText = messageInput.value.trim();
 
                 if (!messageText) return;
+              const roomExpiryRef = database.ref("rooms/" + roomId + "/expiresAt");
+
+const expirySnapshot = await roomExpiryRef.once("value");
+const expiryTime = expirySnapshot.val();
+
+if (!expiryTime || Date.now() >= expiryTime) {
+    alert("This ECHO room has expired.");
+    window.location.href = "home.html";
+    return;
+}
 
                 messagesRef.push({
 
