@@ -424,10 +424,7 @@ if (stickerButton && stickerPicker && chatMessages) {
     });
 }
 
-
-// ==========================================
-// ECHO FIREBASE REAL-TIME MESSAGING
-// ==========================================
+// ECHO FIREBASE AUTHENTICATION AND MESSAGING
 
 if (
     chatForm &&
@@ -437,128 +434,117 @@ if (
     firebase.apps.length > 0
 ) {
 
-    const messagesRef = firebase.database()
-        .ref("rooms/" + roomId + "/messages");
+    const auth = firebase.auth();
+    const database = firebase.database();
 
+    auth.signInAnonymously()
+        .then(() => {
 
-    // Display messages
+            console.log("ECHO anonymous sign-in successful!");
 
-    function displayMessage(data) {
-        if (!data) return;
+            const messagesRef = database.ref(
+                "rooms/" + roomId + "/messages"
+            );
 
-        const message = document.createElement("div");
+            // RECEIVE MESSAGES
 
-        message.className = "message";
+            messagesRef.on("child_added", function(snapshot) {
 
-        if (data.identity === anonymousIdentity) {
-            message.classList.add("sent");
-        } else {
-            message.classList.add("received");
-        }
+                const data = snapshot.val();
 
-        if (data.reply) {
-            const replyQuote = document.createElement("div");
+                if (!data) return;
 
-            replyQuote.className = "reply-quote";
-            replyQuote.textContent = "↪ " + data.reply;
+                const message = document.createElement("div");
 
-            message.appendChild(replyQuote);
-        }
+                message.className = "message";
 
-        const avatar = document.createElement("span");
+                if (data.userId === auth.currentUser.uid) {
+                    message.classList.add("sent");
+                } else {
+                    message.classList.add("received");
+                }
 
-        avatar.className = "message-avatar";
-        avatar.textContent = data.avatar || "👻";
+                if (data.reply) {
+                    const replyQuote = document.createElement("div");
+                    replyQuote.className = "reply-quote";
+                    replyQuote.textContent = "↪ " + data.reply;
+                    message.appendChild(replyQuote);
+                }
 
-        const username = document.createElement("span");
+                const avatar = document.createElement("span");
+                avatar.className = "message-avatar";
+                avatar.textContent = data.avatar || "👻";
 
-        username.className = "username";
-        username.textContent = data.identity || "Anonymous";
+                const username = document.createElement("span");
+                username.className = "username";
+                username.textContent = data.identity || "Anonymous";
 
-        const content = document.createElement("p");
+                const content = document.createElement("p");
+                content.textContent = data.text || "";
 
-        content.textContent = data.text || "";
+                const time = document.createElement("small");
+                time.textContent = data.timestamp
+                    ? new Date(data.timestamp).toLocaleTimeString()
+                    : "Just now";
 
-        const time = document.createElement("small");
+                message.append(avatar, username, content, time);
 
-        time.textContent = data.timestamp
-            ? new Date(data.timestamp).toLocaleTimeString()
-            : "Just now";
+                chatMessages.appendChild(message);
 
-        message.append(avatar, username, content, time);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            });
 
-        chatMessages.appendChild(message);
+            // SEND MESSAGES
 
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
+            chatForm.addEventListener("submit", function(event) {
 
+                event.preventDefault();
 
-    // Receive messages
+                const messageText = messageInput.value.trim();
 
-    messagesRef.on(
-        "child_added",
+                if (!messageText) return;
 
-        function(snapshot) {
-            displayMessage(snapshot.val());
-        },
+                messagesRef.push({
 
-        function(error) {
-            console.error("ECHO Firebase error:", error);
+                    text: messageText,
+                    identity: anonymousIdentity,
+                    userId: auth.currentUser.uid,
 
-            alert("Unable to load messages. Check database permissions.");
-        }
-    );
+                    avatar: anonymousAvatar
+                        ? anonymousAvatar.textContent
+                        : "👻",
 
+                    reply: replyingTo || "",
 
-    // Send messages
+                    timestamp: firebase.database.ServerValue.TIMESTAMP
 
-    chatForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+                }).then(() => {
 
-        const messageText = messageInput.value.trim();
+                    messageInput.value = "";
+                    replyingTo = null;
 
-        if (!messageText) return;
+                    if (replyPreview) {
+                        replyPreview.style.display = "none";
+                    }
 
-        messagesRef.push({
-            text: messageText,
+                    if (replyText) {
+                        replyText.textContent = "";
+                    }
 
-            identity: anonymousIdentity,
+                }).catch(error => {
+                    console.error("Message sending failed:", error);
+                });
 
-            avatar: anonymousAvatar
-                ? anonymousAvatar.textContent
-                : "👻",
+            });
 
-            reply: replyingTo || "",
-
-            timestamp: firebase.database.ServerValue.TIMESTAMP
-
-        }).then(() => {
-
-            messageInput.value = "";
-
-            replyingTo = null;
-
-            if (replyPreview) {
-                replyPreview.style.display = "none";
-            }
-
-            if (replyText) {
-                replyText.textContent = "";
-            }
-
-        }).catch(error => {
-
-            console.error("ECHO message sending error:", error);
-
-            alert("Message could not be sent. Please try again.");
-
+        })
+        .catch(error => {
+            console.error("ECHO anonymous sign-in failed:", error);
+            alert("Unable to connect to ECHO. Please try again.");
         });
-    });
 
 } else if (chatForm) {
 
-    console.warn("ECHO Firebase is not available on this page.");
+    console.warn("Firebase is unavailable.");
 
 }
-
-console.log("ECHO script initialized.");
