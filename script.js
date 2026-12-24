@@ -658,7 +658,7 @@ if (
 
             // SEND MESSAGES
 
-            chatForm.addEventListener("submit", function(event) {
+            chatForm.addEventListener("submit", async function(event) {
 
                 event.preventDefault();
 
