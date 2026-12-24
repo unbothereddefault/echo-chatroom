@@ -18,14 +18,16 @@ if (createRoom) {
     });
 }
 
+// EXPLORE ROOMS
 const exploreRooms = document.querySelector(".explore");
 
 if (exploreRooms) {
     exploreRooms.addEventListener("click", () => {
-        alert("Explore Rooms feature coming soon!");
+        window.location.href = "explore.html";
     });
 }
 
+// DAILY ECHO AND RANDOM ECHO
 const specialCards = document.querySelectorAll(".special-card");
 
 if (specialCards.length >= 2) {
@@ -39,8 +41,6 @@ if (specialCards.length >= 2) {
 }
 
 console.log("ECHO navigation initialized.");
-
-
 // ==========================================
 // ECHO PRIVATE ROOM PASSWORD
 // ==========================================
