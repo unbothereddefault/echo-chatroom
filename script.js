@@ -594,10 +594,10 @@ if (
                         String(seconds).padStart(2, "0");
                 }
 
-                updateRoomTimer();
-
                 const countdownInterval =
-                    setInterval(updateRoomTimer, 1000);
+    setInterval(updateRoomTimer, 1000);
+
+updateRoomTimer();
 
             }).catch(error => {
                 console.error("Room loading failed:", error);
