@@ -1,78 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090910">
     <title>ECHO - Chat Room</title>
     <link rel="stylesheet" href="style.css">
-</head>
+</head><body class="home-page"><main class="chat-container"><header class="chat-header">
+    <button onclick="history.back()">←</button>
 
-<body class="home-page">
+    <div>
+        <h2 id="roomTitle">🌙 Echo Room</h2>
+        <p id="roomDescription">Connecting to room...</p>
 
-<main class="chat-container">
+        <div class="identity-card">
+            <div class="identity-avatar" id="anonymousAvatar">👻</div>
 
-    <header class="chat-header">
-        <button onclick="history.back()">←</button>
+            <div class="identity-details">
+                <p id="identityLabel">Connecting anonymously...</p>
+                <small>Your temporary ECHO identity</small>
+            </div>
 
-        <div>
-            <h2>🌙 Echo Room</h2>
-            <p>Temporary anonymous room</p>
-          <div class="identity-card">
+            <div class="avatar-settings">
+                <button type="button" id="rerollAvatar">
+                    🔄 Change avatar
+                </button>
+                <small id="rerollStatus">1 avatar change available</small>
+            </div>
+        </div>
 
-    <div class="identity-avatar" id="anonymousAvatar">👻</div>
+        <div class="identity-settings">
+            <label for="identityMode">Anonymous identity:</label>
 
-    <div class="identity-details">
-        <p id="identityLabel">Connecting anonymously...</p>
-        <small>Your temporary ECHO identity</small>
+            <select id="identityMode">
+                <option value="fresh">Fresh identity per room</option>
+                <option value="consistent">Keep same identity</option>
+            </select>
+        </div>
     </div>
 
-    <div class="avatar-settings">
-        <button type="button" id="rerollAvatar">
-            🔄 Change avatar
-        </button>
+    <div class="room-timer" id="roomTimer">--:--</div>
+</header>
 
-        <small id="rerollStatus">1 avatar change available</small>
-    </div>
-
+<div class="room-info">
+    <span id="participantCount">👥 0 participants</span>
+    <span id="roomCategory">⏳ Temporary room</span>
 </div>
-         <div class="identity-settings">
-    <label for="identityMode">Anonymous identity:</label>
 
-    <select id="identityMode">
-        <option value="fresh">Fresh identity per room</option>
-        <option value="consistent">Keep same identity</option>
-    </select>
-</div>
-        </div>
+<section class="chat-messages" id="chatMessages">
 
-        <div class="room-timer">05:00</div>
-    </header>
-
-    <div class="room-info">
-        <span>👥 1 participant</span>
-        <span>⏳ Temporary room</span>
+    <div class="system-message">
+        Welcome to ECHO. Your conversation starts here.
     </div>
 
-    <section class="chat-messages" id="chatMessages">
-        <div class="system-message">
-            Welcome to ECHO. Your conversation starts here.
-        </div>
+</section>
 
-        <div class="message received">
-            <span class="username">Anonymous Ghost</span>
-            <p>Hey! Anyone here?</p>
-            <small>Just now</small>
-        </div>
-
-        <div class="message sent">
-            <span class="username">You</span>
-            <p>I'm here 👋</p>
-            <small>Just now</small>
-        </div>
-    </section>
-
- <div id="emojiPicker" class="emoji-picker" style="display:none;">
+<div id="emojiPicker" class="emoji-picker" style="display:none;">
     <button type="button">😀</button>
     <button type="button">😂</button>
     <button type="button">😍</button>
@@ -89,9 +71,9 @@
     <button type="button">🌙</button>
     <button type="button">🎉</button>
     <button type="button">🤝</button>
-</div>   
-<div id="stickerPicker" class="sticker-picker" style="display:none;">
+</div>
 
+<div id="stickerPicker" class="sticker-picker" style="display:none;">
     <button type="button" data-sticker="👻">👻</button>
     <button type="button" data-sticker="🥹">🥹</button>
     <button type="button" data-sticker="😭">😭</button>
@@ -102,12 +84,13 @@
     <button type="button" data-sticker="💀">💀</button>
     <button type="button" data-sticker="🫂">🫂</button>
     <button type="button" data-sticker="🌙">🌙</button>
-
 </div>
+
 <div class="chat-tools">
-        <button type="button" id="emojiButton">😊</button>
-        <button type="button" id="stickerButton">🖼️</button>
-    </div>
+    <button type="button" id="emojiButton">😊</button>
+    <button type="button" id="stickerButton">🖼️</button>
+</div>
+
 <div id="replyPreview" class="reply-preview" style="display:none;">
     <div>
         <small>Replying to:</small>
@@ -115,28 +98,21 @@
     </div>
     <button type="button" id="cancelReply">✕</button>
 </div>
-  
-  <form id="chatForm" class="chat-input-area">
-        <input
-            type="text"
-            id="messageInput"
-            placeholder="Send a message..."
-            maxlength="500"
-            autocomplete="off"
-            required
-        >
 
-        <button type="submit">➤</button>
-    </form>
+<form id="chatForm" class="chat-input-area">
+    <input
+        type="text"
+        id="messageInput"
+        placeholder="Send a message..."
+        maxlength="500"
+        autocomplete="off"
+        required
+    >
 
-</main>
+    <button type="submit">➤</button>
+</form>
 
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
-<script>
+</main><!-- Firebase SDK --><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script>
 const firebaseConfig = {
     apiKey: "AIzaSyBEX0PB9obhP0c7wrGekyireCRdTXugA7o",
     authDomain: "echo-chatroom.firebaseapp.com",
@@ -150,8 +126,5 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 
 const database = firebase.database();
-</script>
-
-<script src="script.js"></script>
-</body>
+</script><script src="script.js"></script></body>
 </html>
