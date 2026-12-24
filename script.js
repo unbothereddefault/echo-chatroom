@@ -527,6 +527,82 @@ if (
         .then(() => {
 
             console.log("ECHO anonymous sign-in successful!");
+                        // LOAD ROOM INFORMATION
+
+            const roomRef = database.ref("rooms/" + roomId);
+
+            roomRef.once("value").then(snapshot => {
+
+                if (!snapshot.exists()) {
+                    alert("This ECHO room does not exist.");
+                    window.location.href = "home.html";
+                    return;
+                }
+
+                const room = snapshot.val();
+
+                // Display room information
+
+                document.getElementById("roomTitle").textContent =
+                    (room.emoji || "🌙") + " " + room.name;
+
+                document.getElementById("roomDescription").textContent =
+                    room.description || "An anonymous ECHO room";
+
+                document.getElementById("roomCategory").textContent =
+                    "📂 " + room.category;
+
+                document.getElementById("participantCount").textContent =
+                    "👥 " + (room.participants || 1) + " participants";
+
+                // Apply room appearance
+
+                document.querySelector(".chat-container").style.background =
+                    room.background || "";
+
+                document.querySelector(".chat-container").style.borderColor =
+                    room.accent || "";
+
+                // ROOM COUNTDOWN
+
+                const timer = document.getElementById("roomTimer");
+
+                function updateRoomTimer() {
+
+                    const remaining = room.expiresAt - Date.now();
+
+                    if (remaining <= 0) {
+                        clearInterval(countdownInterval);
+
+                        timer.textContent = "Expired";
+
+                        alert("This ECHO room has expired.");
+
+                        window.location.href = "home.html";
+                        return;
+                    }
+
+                    const totalSeconds = Math.floor(remaining / 1000);
+
+                    const hours = Math.floor(totalSeconds / 3600);
+                    const minutes = Math.floor((totalSeconds % 3600) / 60);
+                    const seconds = totalSeconds % 60;
+
+                    timer.textContent =
+                        String(hours).padStart(2, "0") + ":" +
+                        String(minutes).padStart(2, "0") + ":" +
+                        String(seconds).padStart(2, "0");
+                }
+
+                updateRoomTimer();
+
+                const countdownInterval =
+                    setInterval(updateRoomTimer, 1000);
+
+            }).catch(error => {
+                console.error("Room loading failed:", error);
+                alert("Unable to load this room.");
+            });
 
             const messagesRef = database.ref(
                 "rooms/" + roomId + "/messages"
