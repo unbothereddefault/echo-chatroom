@@ -572,15 +572,23 @@ if (
                     const remaining = room.expiresAt - Date.now();
 
                     if (remaining <= 0) {
-                        clearInterval(countdownInterval);
+    clearInterval(countdownInterval);
 
-                        timer.textContent = "Expired";
+    timer.textContent = "Expired";
 
-                        alert("This ECHO room has expired.");
+    roomRef.remove()
+        .then(() => {
+            alert("This ECHO room has expired and its messages have been deleted.");
+            window.location.href = "home.html";
+        })
+        .catch(error => {
+            console.error("Room deletion failed:", error);
+            alert("The room expired, but cleanup failed.");
+            window.location.href = "home.html";
+        });
 
-                        window.location.href = "home.html";
-                        return;
-                    }
+    return;
+}
 
                     const totalSeconds = Math.floor(remaining / 1000);
 
